@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEALORA — Makan Sehat, Hidup Lebih Baik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            DEFAULT: '#1B3B2B',
+                            dark: '#12291E',
+                            light: '#27523C'
+                        },
+                        sage: {
+                            DEFAULT: '#7B9E87',
+                            light: '#EBF1EC',
+                            muted: '#A3BFA8'
+                        },
+                        cream: {
+                            DEFAULT: '#FAF7F2',
+                            dark: '#F1ECE1'
+                        },
+                        gold: {
+                            DEFAULT: '#C5A059',
+                            light: '#DFC58E',
+                            dark: '#A6833F'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #1B3B2B;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        h1, h2, h3, .font-serif {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+        .glass-nav {
+            background: rgba(250, 247, 242, 0.88);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .card-hover {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px -10px rgba(27, 59, 43, 0.08);
+        }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FAF7F2; }
+        ::-webkit-scrollbar-thumb { background: #A3BFA8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #1B3B2B; }
+    </style>
+</head>
+<body class="antialiased selection:bg-forest selection:text-cream">
+
+    <!-- STICKY NAVIGATION -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-forest/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" onclick="switchView('home'); return false;" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-full bg-forest flex items-center justify-center text-gold border border-gold/40 shadow-sm group-hover:scale-105 transition-transform">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5-3.5-8-7.5-8-12 0-3.5 3-6 6.5-6 1.5 0 2.8.6 3.5 1.5C14.7 3.6 16 3 17.5 3 21 3 24 5.5 24 9c0 4.5-3.5 8.5-8 12h-4z" transform="scale(0.85) translate(2,2)"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V8m0 4l-3-3m3 5l3-3"/>
+                        </svg>
+                    </div>
+                    <span class="font-serif text-2xl sm:text-3xl font-bold tracking-wider text-forest">MEALORA</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <button onclick="switchView('home')" id="nav-home" class="nav-link text-forest font-semibold border-b-2 border-gold pb-1 transition-colors">Beranda</button>
+                    <button onclick="switchView('services')" id="nav-services" class="nav-link text-forest/75 hover:text-forest pb-1 transition-colors">Layanan Kami</button>
+                    <button onclick="switchView('menu')" id="nav-menu" class="nav-link text-forest/75 hover:text-forest pb-1 transition-colors">Katalog Menu</button>
+                    <button onclick="switchView('smart')" id="nav-smart" class="nav-link text-forest/75 hover:text-forest pb-1 transition-colors flex items-center gap-1.5">
+                        <span>Mealora Smart</span>
+                        <span class="px-1.5 py-0.5 text-[10px] uppercase tracking-wider bg-gold/20 text-forest font-bold rounded-full">AI</span>
+                    </button>
+                    <button onclick="switchView('about')" id="nav-about" class="nav-link text-forest/75 hover:text-forest pb-1 transition-colors">Tentang Kami</button>
+                </nav>
+
+                <!-- Cart & Mobile Menu Actions -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart(true)" class="relative flex items-center gap-2 px-4 py-2 rounded-full bg-forest text-cream hover:bg-forest-light transition-colors text-sm font-medium shadow-sm">
+                        <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Keranjang</span>
+                        <span id="cart-badge" class="bg-gold text-forest font-bold text-xs w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    </button>
+
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-forest hover:bg-sage-light">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-forest/10 px-4 pt-2 pb-5 space-y-2">
+            <button onclick="switchView('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-forest font-medium hover:bg-sage-light">Beranda</button>
+            <button onclick="switchView('services'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-forest font-medium hover:bg-sage-light">Layanan Kami (3 Unit Bisnis)</button>
+            <button onclick="switchView('menu'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-forest font-medium hover:bg-sage-light">Katalog Menu</button>
+            <button onclick="switchView('smart'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-forest font-medium hover:bg-sage-light">Mealora Smart (Rekomendasi)</button>
+            <button onclick="switchView('about'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-forest font-medium hover:bg-sage-light">Tentang Kami</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main id="app-content">
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: BERANDA (HOME PAGE)                               -->
+        <!-- ========================================================= -->
+        <section id="view-home" class="view-section fade-in">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-28">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-6 space-y-6">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-light border border-sage/30 text-forest text-xs font-semibold tracking-wide uppercase">
+                                <span class="w-2 h-2 rounded-full bg-gold"></span>
+                                Ekosistem Kuliner Sehat Terpadu
+                            </div>
+                            <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold text-forest leading-[1.08]">
+                                Makan Sehat,<br>
+                                <span class="italic font-medium text-forest-light">Hidup Lebih Baik.</span>
+                            </h1>
+                            <p class="text-base sm:text-lg text-forest/80 leading-relaxed max-w-xl">
+                                MEALORA menyederhanakan pola makan bergizi melalui hidangan siap santap racikan chef, langganan meal prep terencana, dan rekomendasi menu personal yang dirancang khusus untuk gaya hidup modern Anda.
+                            </p>
+                            <div class="flex flex-wrap items-center gap-4 pt-2">
+                                <button onclick="switchView('menu')" class="px-7 py-3.5 rounded-full bg-forest text-cream font-semibold text-sm hover:bg-forest-light transition-all shadow-md hover:shadow-lg flex items-center gap-2">
+                                    <span>Pesan Sekarang</span>
+                                    <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                                </button>
+                                <button onclick="switchView('services')" class="px-7 py-3.5 rounded-full bg-transparent border border-forest/30 text-forest font-semibold text-sm hover:bg-sage-light transition-all">
+                                    Jelajahi Layanan Kami
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-3 gap-6 pt-6 border-t border-forest/10 max-w-md">
+                                <div>
+                                    <p class="font-serif text-3xl font-bold text-forest">100%</p>
+                                    <p class="text-xs text-forest/70 mt-0.5">Bahan Segar Pilihan</p>
+                                </div>
+                                <div>
+                                    <p class="font-serif text-3xl font-bold text-forest">3 Unit</p>
+                                    <p class="text-xs text-forest/70 mt-0.5">Ekosistem Terintegrasi</p>
+                                </div>
+                                <div>
+                                    <p class="font-serif text-3xl font-bold text-forest">4.9★</p>
+                                    <p class="text-xs text-forest/70 mt-0.5">Kepuasan Pelanggan</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hero Imagery -->
+                        <div class="lg:col-span-6 relative">
+                            <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/3]">
+                                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80" alt="MEALORA Healthy Bowl" class="w-full h-full object-cover">
+                                <div class="absolute inset-0 bg-gradient-to-t from-forest/40 via-transparent to-transparent"></div>
+                            </div>
+                            <!-- Floating Nutrition Card -->
+                            <div class="hidden sm:flex items-center gap-4 bg-cream/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-gold/30 absolute -bottom-6 -left-6 max-w-xs">
+                                <div class="w-12 h-12 rounded-xl bg-forest text-gold flex items-center justify-center font-serif font-bold text-xl">
+                                    460
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-gold-dark">Makro Seimbang</p>
+                                    <p class="text-sm font-semibold text-forest">Signature Green Bowl</p>
+                                    <p class="text-xs text-forest/70">32g Protein • Bahan Organik Segar</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary of 3 Main Business Ideas -->
+            <div class="py-20 bg-cream-dark/60 border-y border-forest/10">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-14">
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Ekosistem Bisnis Kami</span>
+                        <h2 class="text-4xl sm:text-5xl font-bold text-forest mt-2">Tiga Pilar Bisnis Terintegrasi</h2>
+                        <p class="text-forest/75 mt-3 text-sm sm:text-base">
+                            MEALORA bukan sekadar katering biasa. Kami menghubungkan hidangan siap santap harian, paket langganan terstruktur, dan personalisasi nutrisi cerdas dalam satu ekosistem.
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Unit 01 -->
+                        <div class="bg-cream rounded-2xl p-8 border border-forest/10 card-hover flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-6">
+                                    <span class="text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-sage-light text-forest">Bisnis 01</span>
+                                    <span class="font-serif text-2xl font-bold text-gold">01</span>
+                                </div>
+                                <h3 class="text-3xl font-bold text-forest mb-1">MEALORA Kitchen</h3>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-sage mb-4">Makanan Sehat Siap Santap</p>
+                                <p class="text-sm text-forest/80 leading-relaxed mb-6">
+                                    Hidangan segar siap saji yang dibuat setiap hari dengan porsi karbohidrat kompleks, protein tinggi, dan sayuran organik seimbang untuk Anda yang sibuk.
+                                </p>
+                            </div>
+                            <button onclick="switchView('services', 'kitchen')" class="text-sm font-semibold text-forest hover:text-gold-dark flex items-center gap-1.5 pt-4 border-t border-forest/10">
+                                <span>Lihat Detail Layanan</span>
+                                <span>→</span>
+                            </button>
+                        </div>
+
+                        <!-- Unit 02 -->
+                        <div class="bg-forest text-cream rounded-2xl p-8 border border-gold/30 card-hover flex flex-col justify-between shadow-xl">
+                            <div>
+                                <div class="flex items-center justify-between mb-6">
+                                    <span class="text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-gold/20 text-gold-light">Bisnis 02</span>
+                                    <span class="font-serif text-2xl font-bold text-gold">02</span>
+                                </div>
+                                <h3 class="text-3xl font-bold text-cream mb-1">MEALORA Daily</h3>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-sage-muted mb-4">Meal Prep & Langganan Terjadwal</p>
+                                <p class="text-sm text-cream/85 leading-relaxed mb-6">
+                                    Paket perencanaan makan 3 hari, 5 hari, dan mingguan yang dapat disesuaikan dengan jadwal pengiriman rutin ke rumah atau kantor Anda.
+                                </p>
+                            </div>
+                            <button onclick="switchView('services', 'daily')" class="text-sm font-semibold text-gold hover:text-gold-light flex items-center gap-1.5 pt-4 border-t border-cream/15">
+                                <span>Lihat Paket Langganan</span>
+                                <span>→</span>
+                            </button>
+                        </div>
+
+                        <!-- Unit 03 -->
+                        <div class="bg-cream rounded-2xl p-8 border border-forest/10 card-hover flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-6">
+                                    <span class="text-xs font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-sage-light text-forest">Bisnis 03</span>
+                                    <span class="font-serif text-2xl font-bold text-gold">03</span>
+                                </div>
+                                <h3 class="text-3xl font-bold text-forest mb-1">MEALORA Smart</h3>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-sage mb-4">Rekomendasi Makanan Personal</p>
+                                <p class="text-sm text-forest/80 leading-relaxed mb-6">
+                                    Sistem pencocokan menu interaktif yang menyaring alergi, pantangan bahan, serta target gaya hidup untuk merekomendasikan hidangan yang paling pas untuk Anda.
+                                </p>
+                            </div>
+                            <button onclick="switchView('smart')" class="text-sm font-semibold text-forest hover:text-gold-dark flex items-center gap-1.5 pt-4 border-t border-forest/10">
+                                <span>Coba Rekomendasi Pintar</span>
+                                <span>→</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Keunggulan MEALORA -->
+            <div class="py-20">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid lg:grid-cols-12 gap-12 items-center">
+                        <div class="lg:col-span-5">
+                            <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Keunggulan MEALORA</span>
+                            <h2 class="text-4xl sm:text-5xl font-bold text-forest mt-2 leading-tight">Dirancang untuk Kesegaran, Transparansi & Kemudahan.</h2>
+                            <p class="text-forest/75 mt-4 text-sm sm:text-base leading-relaxed">
+                                Setiap porsi disiapkan di dapur higienis kami menggunakan bahan lokal terbaik tanpa pengawet buatan maupun gula rafinasi berlebih.
+                            </p>
+                            <div class="mt-8">
+                                <button onclick="switchView('about')" class="px-6 py-3 rounded-full bg-sage-light text-forest font-semibold text-sm hover:bg-sage/30 transition-colors">
+                                    Pelajari Visi & Misi Kami
+                                </button>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+                            <div class="p-6 rounded-2xl bg-white border border-forest/10">
+                                <div class="w-10 h-10 rounded-xl bg-sage-light text-forest flex items-center justify-center font-bold mb-4">🌿</div>
+                                <h4 class="font-serif text-2xl font-bold text-forest mb-2">100% Bahan Alami Segar</h4>
+                                <p class="text-sm text-forest/75">Dipanen langsung dari mitra petani lokal dan dimasak di hari yang sama sebelum pengiriman.</p>
+                            </div>
+                            <div class="p-6 rounded-2xl bg-white border border-forest/10">
+                                <div class="w-10 h-10 rounded-xl bg-sage-light text-forest flex items-center justify-center font-bold mb-4">📊</div>
+                                <h4 class="font-serif text-2xl font-bold text-forest mb-2">Transparansi Nutrisi</h4>
+                                <p class="text-sm text-forest/75">Informasi lengkap komposisi bahan, estimasi kalori, dan makronutrisi di setiap menu.</p>
+                            </div>
+                            <div class="p-6 rounded-2xl bg-white border border-forest/10">
+                                <div class="w-10 h-10 rounded-xl bg-sage-light text-forest flex items-center justify-center font-bold mb-4">✨</div>
+                                <h4 class="font-serif text-2xl font-bold text-forest mb-2">Personalisasi Cerdas</h4>
+                                <p class="text-sm text-forest/75">Filter pantangan alergi atau preferensi vegetarian dengan mudah melalui fitur MEALORA Smart.</p>
+                            </div>
+                            <div class="p-6 rounded-2xl bg-white border border-forest/10">
+                                <div class="w-10 h-10 rounded-xl bg-sage-light text-forest flex items-center justify-center font-bold mb-4">⏱️</div>
+                                <h4 class="font-serif text-2xl font-bold text-forest mb-2">Fleksibel & Praktis</h4>
+                                <p class="text-sm text-forest/75">Pesan satuan kapan saja lewat Kitchen atau atur jadwal mingguan otomatis melalui Daily.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimoni Pelanggan -->
+            <div class="py-20 bg-forest text-cream">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-14">
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold">Cerita Pelanggan</span>
+                        <h2 class="text-4xl sm:text-5xl font-bold mt-2">Dipercaya oleh Pekerja & Pegiat Hidup Sehat</h2>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <div class="p-7 rounded-2xl bg-forest-light/50 border border-cream/10">
+                            <div class="text-gold text-sm mb-3">★★★★★</div>
+                            <p class="text-sm text-cream/90 leading-relaxed italic mb-6">
+                                "Paket langganan 5 hari MEALORA Daily benar-benar menyelamatkan jam makan siang saya di kantor. Menu Chicken Protein Bowl-nya selalu segar dan tidak pernah membosankan."
+                            </p>
+                            <div>
+                                <p class="font-semibold text-sm text-cream">Nadia Kusuma</p>
+                                <p class="text-xs text-sage-muted">Product Manager • Jakarta</p>
+                            </div>
+                        </div>
+                        <div class="p-7 rounded-2xl bg-forest-light/50 border border-cream/10">
+                            <div class="text-gold text-sm mb-3">★★★★★</div>
+                            <p class="text-sm text-cream/90 leading-relaxed italic mb-6">
+                                "Saya punya alergi kacang dan sering kesulitan mencari katering sehat. Fitur MEALORA Smart langsung menyaring menu yang aman untuk saya dalam hitungan detik!"
+                            </p>
+                            <div>
+                                <p class="font-semibold text-sm text-cream">Rizky Pratama</p>
+                                <p class="text-xs text-sage-muted">Arsitek • Bandung</p>
+                            </div>
+                        </div>
+                        <div class="p-7 rounded-2xl bg-forest-light/50 border border-cream/10">
+                            <div class="text-gold text-sm mb-3">★★★★★</div>
+                            <p class="text-sm text-cream/90 leading-relaxed italic mb-6">
+                                "Kualitas bahan dan penyajiannya terasa seperti restoran sehat bintang lima, tetapi harganya sangat masuk akal untuk konsumsi rutin setiap minggu."
+                            </p>
+                            <div>
+                                <p class="font-semibold text-sm text-cream">Clarissa Wijaya</p>
+                                <p class="text-xs text-sage-muted">Instruktur Pilates • Surabaya</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: THREE MAIN BUSINESS UNITS (LAYANAN KAMI)          -->
+        <!-- ========================================================= -->
+        <section id="view-services" class="view-section hidden fade-in py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Arsitektur Bisnis MEALORA</span>
+                    <h1 class="text-4xl sm:text-6xl font-bold text-forest mt-2">Tiga Unit Bisnis Utama</h1>
+                    <p class="text-forest/75 mt-3 text-base">
+                        Setiap unit bisnis MEALORA dirancang dengan proposisi nilai, fitur layanan, segmen pelanggan, serta model pendapatan yang spesifik dan saling melengkapi.
+                    </p>
+                </div>
+
+                <!-- Interactive Filter Tabs for Business Units -->
+                <div class="flex flex-wrap justify-center gap-3 mb-12">
+                    <button onclick="filterBusinessUnit('all')" id="bu-tab-all" class="bu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-forest text-cream transition-all">Semua Unit Bisnis</button>
+                    <button onclick="filterBusinessUnit('kitchen')" id="bu-tab-kitchen" class="bu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-forest border border-forest/15 hover:bg-sage-light transition-all">01. MEALORA Kitchen</button>
+                    <button onclick="filterBusinessUnit('daily')" id="bu-tab-daily" class="bu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-forest border border-forest/15 hover:bg-sage-light transition-all">02. MEALORA Daily</button>
+                    <button onclick="filterBusinessUnit('smart')" id="bu-tab-smart" class="bu-tab px-5 py-2.5 rounded-full text-sm font-semibold bg-white text-forest border border-forest/15 hover:bg-sage-light transition-all">03. MEALORA Smart</button>
+                </div>
+
+                <div class="space-y-12">
+                    <!-- BUSINESS 01 — MEALORA KITCHEN -->
+                    <div id="bu-card-kitchen" class="bu-card bg-white rounded-3xl p-8 sm:p-10 border border-forest/10 shadow-sm">
+                        <div class="grid lg:grid-cols-12 gap-8 items-start">
+                            <div class="lg:col-span-5">
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-sage-light text-forest text-xs font-bold uppercase tracking-wider mb-3">Business 01</span>
+                                <h2 class="text-4xl font-bold text-forest">MEALORA Kitchen</h2>
+                                <p class="text-gold-dark font-semibold text-sm uppercase tracking-wider mt-1">Konsep: Makanan Sehat Siap Santap (Ready-to-Eat)</p>
+                                <p class="text-forest/80 text-sm leading-relaxed mt-4">
+                                    Menyediakan makanan sehat siap santap yang dimasak segar setiap hari untuk masyarakat urban yang ingin menjaga pola makan bergizi tanpa harus repot berbelanja dan memasak sendiri.
+                                </p>
+                                <div class="mt-6 p-4 rounded-2xl bg-cream border border-forest/10">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-forest/60">Target Pelanggan Utama</p>
+                                    <p class="text-sm font-medium text-forest mt-1">Pekerja kantoran, mahasiswa, profesional sibuk, dan keluarga modern yang membutuhkan makan siang/malam sehat secara instan.</p>
+                                </div>
+                                <div class="mt-6">
+                                    <button onclick="switchView('menu')" class="px-6 py-3 rounded-full bg-forest text-cream text-sm font-semibold hover:bg-forest-light transition-colors">
+                                        Pesan Menu Kitchen →
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+                                <div class="p-6 rounded-2xl bg-cream/70 border border-forest/10">
+                                    <h3 class="font-serif text-2xl font-bold text-forest mb-4 flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-forest"></span> Fitur Layanan
+                                    </h3>
+                                    <ul class="space-y-3 text-sm text-forest/85">
+                                        <li class="flex items-start gap-2.5"><span class="text-gold-dark font-bold">✓</span> Berbagai pilihan healthy food siap santap</li>
+                                        <li class="flex items-start gap-2.5"><span class="text-gold-dark font-bold">✓</span> Menu seimbang (karbohidrat kompleks, protein, dan sayuran)</li>
+                                        <li class="flex items-start gap-2.5"><span class="text-gold-dark font-bold">✓</span> Transparansi informasi bahan & kandungan nutrisi</li>
+                                        <li class="flex items-start gap-2.5"><span class="text-gold-dark font-bold">✓</span> Pemesanan makanan secara online yang cepat</li>
+                                        <li class="flex items-start gap-2.5"><span class="text-gold-dark font-bold">✓</span> Rotasi pilihan menu harian agar tidak bosan</li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-6 rounded-2xl bg-forest text-cream">
+                                    <h3 class="font-serif text-2xl font-bold text-gold mb-4 flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-gold"></span> Sumber Pendapatan
+                                    </h3>
+                                    <ul class="space-y-4 text-sm text-cream/90">
+                                        <li class="p-3 rounded-xl bg-forest-light/60 border border-cream/10">
+                                            <p class="font-semibold text-cream">1. Penjualan Makanan Satuan (À La Carte)</p>
+                                            <p class="text-xs text-cream/70 mt-0.5">Transaksi harian langsung per porsi menu.</p>
+                                        </li>
+                                        <li class="p-3 rounded-xl bg-forest-light/60 border border-cream/10">
+                                            <p class="font-semibold text-cream">2. Paket Makanan Bundling</p>
+                                            <p class="text-xs text-cream/70 mt-0.5">Paket makan siang + camilan sehat atau minuman dingin.</p>
+                                        </li>
+                                        <li class="p-3 rounded-xl bg-forest-light/60 border border-cream/10">
+                                            <p class="font-semibold text-cream">3. Katering Sehat (Corporate & Event)</p>
+                                            <p class="text-xs text-cream/70 mt-0.5">Pesanan skala grup untuk rapat kantor & acara komunitas.</p>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BUSINESS 02 — MEALORA DAILY -->
+                    <div id="bu-card-daily" class="bu-card bg-white rounded-3xl p-8 sm:p-10 border border-forest/10 shadow-sm">
+                        <div class="grid lg:grid-cols-12 gap-8 items-start">
+                            <div class="lg:col-span-5">
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 text-forest text-xs font-bold uppercase tracking-wider mb-3">Business 02</span>
+                                <h2 class="text-4xl font-bold text-forest">MEALORA Daily</h2>
+                                <p class="text-gold-dark font-semibold text-sm uppercase tracking-wider mt-1">Konsep: Healthy Meal Prep & Subscription</p>
+                                <p class="text-forest/80 text-sm leading-relaxed mt-4">
+                                    Layanan perencanaan dan langganan paket makanan sehat untuk beberapa hari sekaligus. Memastikan konsistensi nutrisi harian Anda terjaga tanpa perlu memesan berulang kali setiap hari.
+                                </p>
+                                <div class="mt-6 p-4 rounded-2xl bg-cream border border-forest/10">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-forest/60">Target Pelanggan Utama</p>
+                                    <p class="text-sm font-medium text-forest mt-1">Pegiat kebugaran (fitness), pekerja dengan jadwal padat, serta individu yang menjalankan program pola makan teratur.</p>
+                                </div>
+                                <div class="mt-6 flex flex-wrap gap-3">
+                                    <button onclick="addSubscriptionToCart('Paket MEALORA Daily — 3 Hari (6 Porsi)', 255000)" class="px-5 py-2.5 rounded-full bg-forest text-cream text-xs font-semibold hover:bg-forest-light transition-colors">
+                                        + Paket 3 Hari (Rp 255.000)
+                                    </button>
+                                    <button onclick="addSubscriptionToCart('Paket MEALORA Daily — 5 Hari (10 Porsi)', 410000)" class="px-5 py-2.5 rounded-full bg-gold text-forest text-xs font-bold hover:bg-gold-light transition-colors">
+                                        + Paket 5 Hari (Rp 410.000)
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+                                <div class="p-6 rounded-2xl bg-cream/70 border border-forest/10">
+                                    <h3 class="font-serif text-2xl font-bold text-forest mb-4 flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-forest"></span> Fitur Layanan
+                                    </h3>
+                                    <ul class="space-y-3 text-sm text-forest/85">
+                                        <li class="flex items-start gap-2.5"><span class="text-gold-dark font-bold">✓</span> Paket fleksibel 3 hari dan 5 hari kerja</li>
+                                        <li class="flex items-start gap-2.5"><span class="text-gold-dark font-bold">✓</span> Pilihan paket berlangganan mingguan</li>
+                                        <li class="flex items-start gap-2.5"><span class="text-gold-dark font-bold">✓</span> Jadwal pengiriman terjadwal (pagi / siang)</li>
+                                        <li class="flex items-start gap-2.5"><span class="text-gold-dark font-bold">✓</span> Pilihan menu yang dapat disesuaikan (customizable)</li>
+                                        <li class="flex items-start gap-2.5"><span class="text-gold-dark font-bold">✓</span> Pengingat jadwal pesanan & pembaruan paket otomatis</li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-6 rounded-2xl bg-forest text-cream">
+                                    <h3 class="font-serif text-2xl font-bold text-gold mb-4 flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-gold"></span> Sumber Pendapatan
+                                    </h3>
+                                    <ul class="space-y-4 text-sm text-cream/90">
+                                        <li class="p-3 rounded-xl bg-forest-light/60 border border-cream/10">
+                                            <p class="font-semibold text-cream">1. Langganan Mingguan (Weekly Plan)</p>
+                                            <p class="text-xs text-cream/70 mt-0.5">Pendapatan berulang (recurring revenue) siklus 5–7 hari.</p>
+                                        </li>
+                                        <li class="p-3 rounded-xl bg-forest-light/60 border border-cream/10">
+                                            <p class="font-semibold text-cream">2. Langganan Bulanan (Monthly Plan)</p>
+                                            <p class="text-xs text-cream/70 mt-0.5">Paket komitmen 20–24 hari dengan harga lebih hemat.</p>
+                                        </li>
+                                        <li class="p-3 rounded-xl bg-forest-light/60 border border-cream/10">
+                                            <p class="font-semibold text-cream">3. Paket Meal Prep Khusus</p>
+                                            <p class="text-xs text-cream/70 mt-0.5">Box meal prep siap simpan untuk kebutuhan 3 hari sekaligus.</p>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BUSINESS 03 — MEALORA SMART -->
+                    <div id="bu-card-smart" class="bu-card bg-white rounded-3xl p-8 sm:p-10 border border-forest/10 shadow-sm">
+                        <div class="grid lg:grid-cols-12 gap-8 items-start">
+                            <div class="lg:col-span-5">
+                                <span class="inline-block px-3.5 py-1 rounded-full bg-sage-light text-forest text-xs font-bold uppercase tracking-wider mb-3">Business 03</span>
+                                <h2 class="text-4xl font-bold text-forest">MEALORA Smart</h2>
+                                <p class="text-gold-dark font-semibold text-sm uppercase tracking-wider mt-1">Konsep: Personalized Meal Recommendation</p>
+                                <p class="text-forest/80 text-sm leading-relaxed mt-4">
+                                    Layanan rekomendasi makanan berbasis preferensi gaya hidup, aktivitas harian, serta pantangan bahan pelanggan—menghubungkan pengguna langsung dengan menu terbaik di Kitchen dan Daily.
+                                </p>
+                                <div class="mt-6 p-4 rounded-2xl bg-cream border border-forest/10">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-forest/60">Catatan Transparansi</p>
+                                    <p class="text-xs text-forest/75 mt-1">MEALORA Smart dirancang untuk membantu pemilihan menu berdasarkan preferensi kuliner & gaya hidup, bukan sebagai diagnosis atau layanan medis.</p>
+                                </div>
+                                <div class="mt-6">
+                                    <button onclick="switchView('smart')" class="px-6 py-3 rounded-full bg-forest text-cream text-sm font-semibold hover:bg-forest-light transition-colors">
+                                        Buka Fitur Rekomendasi →
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+                                <div class="p-6 rounded-2xl bg-cream/70 border border-forest/10">
+                                    <h3 class="font-serif text-2xl font-bold text-forest mb-4 flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-forest"></span> Fitur Layanan
+                                    </h3>
+                                    <ul class="space-y-3 text-sm text-forest/85">
+                                        <li class="flex items-start gap-2.5"><span class="text-gold-dark font-bold">✓</span> Form preferensi makanan & tingkat aktivitas</li>
+                                        <li class="flex items-start gap-2.5"><span class="text-gold-dark font-bold">✓</span> Pilihan diet Vegetarian atau Non-Vegetarian</li>
+                                        <li class="flex items-start gap-2.5"><span class="text-gold-dark font-bold">✓</span> Filter alergi dan pantangan bahan makanan</li>
+                                        <li class="flex items-start gap-2.5"><span class="text-gold-dark font-bold">✓</span> Rekomendasi menu instan lengkap dengan alasannya</li>
+                                        <li class="flex items-start gap-2.5"><span class="text-gold-dark font-bold">✓</span> Riwayat rekomendasi tersimpan untuk pemesanan ulang</li>
+                                    </ul>
+                                </div>
+
+                                <div class="p-6 rounded-2xl bg-forest text-cream">
+                                    <h3 class="font-serif text-2xl font-bold text-gold mb-4 flex items-center gap-2">
+                                        <span class="w-2 h-2 rounded-full bg-gold"></span> Sumber Pendapatan
+                                    </h3>
+                                    <ul class="space-y-4 text-sm text-cream/90">
+                                        <li class="p-3 rounded-xl bg-forest-light/60 border border-cream/10">
+                                            <p class="font-semibold text-cream">1. Fitur Rekomendasi Premium</p>
+                                            <p class="text-xs text-cream/70 mt-0.5">Perencanaan menu mingguan personal otomatis & pelacakan preferensi lanjutan.</p>
+                                        </li>
+                                        <li class="p-3 rounded-xl bg-forest-light/60 border border-cream/10">
+                                            <p class="font-semibold text-cream">2. Paket Konsultasi Ahli Gizi</p>
+                                            <p class="text-xs text-cream/70 mt-0.5">Sesi konsultasi gaya hidup sehat bersama mitra ahli gizi terdaftar.</p>
+                                        </li>
+                                        <li class="p-3 rounded-xl bg-forest-light/60 border border-cream/10">
+                                            <p class="font-semibold text-cream">3. Sinergi & Konversi Ekosistem</p>
+                                            <p class="text-xs text-cream/70 mt-0.5">Meningkatkan konversi pesanan ke unit MEALORA Kitchen dan Daily.</p>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3: KATALOG PRODUK & MENU (PRODUCT & MENU PAGE)       -->
+        <!-- ========================================================= -->
+        <section id="view-menu" class="view-section hidden fade-in py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Katalog Kuliner Sehat</span>
+                        <h1 class="text-4xl sm:text-5xl font-bold text-forest mt-1">Menu MEALORA</h1>
+                        <p class="text-forest/75 mt-2 text-sm sm:text-base max-w-xl">
+                            Pilih hidangan satuan dari MEALORA Kitchen atau kombinasikan ke dalam paket mingguan MEALORA Daily Anda.
+                        </p>
+                    </div>
+
+                    <!-- Category & Dietary Filter -->
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="setMenuCategory('all')" class="menu-cat-btn active px-4 py-2 rounded-full text-xs font-semibold bg-forest text-cream transition-all" data-cat="all">Semua Menu</button>
+                        <button onclick="setMenuCategory('bowl')" class="menu-cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-forest border border-forest/15 hover:bg-sage-light transition-all" data-cat="bowl">Healthy Bowls</button>
+                        <button onclick="setMenuCategory('light')" class="menu-cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-forest border border-forest/15 hover:bg-sage-light transition-all" data-cat="light">Light Meals & Toast</button>
+                        <button onclick="setMenuCategory('fresh')" class="menu-cat-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-forest border border-forest/15 hover:bg-sage-light transition-all" data-cat="fresh">Buah & Yogurt</button>
+                        <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-sage-light/80 border border-sage/30 cursor-pointer text-xs font-semibold text-forest ml-1">
+                            <input type="checkbox" id="veg-only-toggle" onchange="renderMenuGrid()" class="rounded text-forest focus:ring-forest">
+                            <span>Khusus Vegetarian</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Menu Grid -->
+                <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 4: MEALORA SMART RECOMMENDATION                      -->
+        <!-- ========================================================= -->
+        <section id="view-smart" class="view-section hidden fade-in py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/20 text-forest text-xs font-bold uppercase tracking-wider mb-3">
+                        MEALORA Smart Engine
+                    </span>
+                    <h1 class="text-4xl sm:text-5xl font-bold text-forest">Rekomendasi Menu Personal</h1>
+                    <p class="text-forest/75 mt-3 text-sm sm:text-base">
+                        Beri tahu preferensi makan, jenis diet, dan bahan yang ingin Anda hindari. Sistem kami akan memilihkan menu MEALORA yang paling sesuai beserta alasannya.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-12 gap-10 items-start">
+                    <!-- Preference Form -->
+                    <div class="lg:col-span-5 bg-white rounded-3xl p-7 sm:p-8 border border-forest/10 shadow-sm">
+                        <h2 class="font-serif text-2xl font-bold text-forest mb-6">Atur Preferensi Anda</h2>
+                        <form id="smart-form" onsubmit="generateRecommendations(event)" class="space-y-5">
+                            <!-- Preferensi Jenis Makanan -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-forest/70 mb-2">1. Preferensi Jenis Makanan</label>
+                                <div class="grid grid-cols-2 gap-3">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="dietType" value="all" checked class="peer sr-only">
+                                        <div class="p-3 rounded-xl border border-forest/15 text-center text-sm font-semibold text-forest peer-checked:bg-forest peer-checked:text-cream peer-checked:border-forest transition-all">
+                                            Non-Vegetarian / Semua
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="dietType" value="vegetarian" class="peer sr-only">
+                                        <div class="p-3 rounded-xl border border-forest/15 text-center text-sm font-semibold text-forest peer-checked:bg-forest peer-checked:text-cream peer-checked:border-forest transition-all">
+                                            Vegetarian
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Fokus & Aktivitas -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-forest/70 mb-2">2. Fokus Hidangan & Aktivitas</label>
+                                <select id="smart-goal" class="w-full px-4 py-3 rounded-xl bg-cream border border-forest/15 text-sm font-medium text-forest focus:outline-none focus:border-forest">
+                                    <option value="balanced">Nutrisi Harian Seimbang (Aktivitas Normal)</option>
+                                    <option value="protein">Tinggi Protein (Pemulihan Setelah Olahraga)</option>
+                                    <option value="light">Ringan & Segar (Sarapan / Camilan Sehat)</option>
+                                    <option value="fiber">Kaya Serat & Sayuran Hijau</option>
+                                </select>
+                            </div>
+
+                            <!-- Kategori Waktu Makan -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-forest/70 mb-2">3. Jenis Hidangan yang Diinginkan</label>
+                                <select id="smart-category" class="w-full px-4 py-3 rounded-xl bg-cream border border-forest/15 text-sm font-medium text-forest focus:outline-none focus:border-forest">
+                                    <option value="any">Semua Jenis Hidangan</option>
+                                    <option value="bowl">Makanan Utama (Healthy Bowl)</option>
+                                    <option value="light">Menu Ringan & Roti (Toast / Wrap)</option>
+                                    <option value="fresh">Buah Segar & Yogurt</option>
+                                </select>
+                            </div>
+
+                            <!-- Bahan yang Dihindari / Alergi -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-forest/70 mb-2">4. Bahan yang Dihindari / Pantangan</label>
+                                <input type="text" id="smart-avoid" placeholder="Contoh: ayam, kacang, susu, telur, alpukat..." class="w-full px-4 py-3 rounded-xl bg-cream border border-forest/15 text-sm text-forest placeholder:text-forest/40 focus:outline-none focus:border-forest">
+                                <div class="flex flex-wrap gap-1.5 mt-2.5">
+                                    <button type="button" onclick="appendAvoidTag('Ayam')" class="text-[11px] px-2.5 py-1 rounded-full bg-sage-light text-forest hover:bg-sage/30">+ Ayam</button>
+                                    <button type="button" onclick="appendAvoidTag('Susu')" class="text-[11px] px-2.5 py-1 rounded-full bg-sage-light text-forest hover:bg-sage/30">+ Produk Susu</button>
+                                    <button type="button" onclick="appendAvoidTag('Kacang')" class="text-[11px] px-2.5 py-1 rounded-full bg-sage-light text-forest hover:bg-sage/30">+ Kacang</button>
+                                    <button type="button" onclick="appendAvoidTag('Roti')" class="text-[11px] px-2.5 py-1 rounded-full bg-sage-light text-forest hover:bg-sage/30">+ Gluten/Roti</button>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 rounded-full bg-forest text-cream font-semibold text-sm hover:bg-forest-light transition-all shadow-md">
+                                Temukan Rekomendasi Menu
+                            </button>
+
+                            <p class="text-[11px] text-forest/60 leading-relaxed text-center pt-1">
+                                *Rekomendasi disusun berdasarkan pencocokan komposisi bahan & preferensi kuliner Anda, bukan merupakan saran atau diagnosis medis.
+                            </p>
+                        </form>
+                    </div>
+
+                    <!-- Recommendation Output & History -->
+                    <div class="lg:col-span-7 space-y-8">
+                        <div id="smart-results-container">
+                            <div class="bg-cream-dark/70 rounded-3xl p-10 border border-dashed border-forest/20 text-center">
+                                <div class="w-14 h-14 rounded-full bg-sage-light text-forest flex items-center justify-center mx-auto mb-4 text-2xl">🥗</div>
+                                <h3 class="font-serif text-2xl font-bold text-forest">Siap Menemukan Menu Terbaik Anda?</h3>
+                                <p class="text-sm text-forest/70 max-w-md mx-auto mt-2">
+                                    Isi formulir preferensi di sebelah kiri dan klik <strong>Temukan Rekomendasi Menu</strong> untuk melihat hidangan yang dikurasi khusus untuk Anda.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Recommendation History -->
+                        <div class="bg-white rounded-3xl p-6 sm:p-7 border border-forest/10">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-serif text-xl font-bold text-forest">Riwayat Rekomendasi Anda</h3>
+                                <button onclick="clearSmartHistory()" class="text-xs text-forest/60 hover:text-forest underline">Hapus Riwayat</button>
+                            </div>
+                            <div id="smart-history-list" class="space-y-3 text-sm text-forest/75">
+                                <p class="text-xs text-forest/50 italic">Belum ada riwayat pencarian rekomendasi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 5: TENTANG KAMI (ABOUT US)                           -->
+        <!-- ========================================================= -->
+        <section id="view-about" class="view-section hidden fade-in py-14">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Story Header -->
+                <div class="grid lg:grid-cols-12 gap-12 items-center mb-20">
+                    <div class="lg:col-span-6 space-y-5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Tentang MEALORA</span>
+                        <h1 class="text-4xl sm:text-6xl font-bold text-forest leading-tight">
+                            Menjadikan Gaya Hidup Sehat Lebih Mudah, Praktis & Terjangkau.
+                        </h1>
+                        <p class="text-forest/80 text-base leading-relaxed">
+                            MEALORA lahir dari keyakinan sederhana bahwa makan sehat seharusnya tidak rumit, memakan waktu, atau terasa membosankan. Kami membangun ekosistem kuliner sehat yang menghubungkan tiga layanan utama: <strong>MEALORA Kitchen</strong> untuk kebutuhan siap santap harian, <strong>MEALORA Daily</strong> untuk konsistensi langganan meal prep, dan <strong>MEALORA Smart</strong> untuk personalisasi pilihan makanan.
+                        </p>
+                        <p class="text-forest/80 text-base leading-relaxed">
+                            Dengan memadukan bahan baku lokal berkualitas tinggi dan teknologi rekomendasi yang intuitif, MEALORA hadir mendampingi setiap langkah Anda menuju hidup yang lebih bertenaga.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-6">
+                        <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[16/11]">
+                            <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=80" alt="Dapur Segar MEALORA" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vision & Mission -->
+                <div class="grid md:grid-cols-2 gap-8 mb-20">
+                    <div class="bg-forest text-cream rounded-3xl p-8 sm:p-10">
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold">Visi Kami</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2 mb-4">Mewujudkan Ekosistem Pola Makan Sehat Terdepan di Indonesia</h2>
+                        <p class="text-cream/85 text-sm sm:text-base leading-relaxed">
+                            Menjadi mitra kuliner sehat paling tepercaya yang memudahkan setiap individu dan keluarga menjalani hidup lebih baik melalui nutrisi harian yang segar, personal, dan berkelanjutan.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-3xl p-8 sm:p-10 border border-forest/10">
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Misi Kami</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2 mb-4">Langkah Nyata Setiap Hari</h2>
+                        <ul class="space-y-3 text-sm sm:text-base text-forest/85">
+                            <li class="flex items-start gap-3"><span class="text-gold-dark font-bold">01.</span> Menyajikan hidangan sehat bercita rasa tinggi dari bahan alami segar tanpa pengawet.</li>
+                            <li class="flex items-start gap-3"><span class="text-gold-dark font-bold">02.</span> Menghadirkan fleksibilitas pemesanan satuan maupun langganan terjadwal yang efisien.</li>
+                            <li class="flex items-start gap-3"><span class="text-gold-dark font-bold">03.</span> Memanfaatkan teknologi personalisasi agar setiap pelanggan menemukan menu sesuai kebutuhannya.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Brand Values & Why Choose MEALORA -->
+                <div class="bg-cream-dark/70 rounded-3xl p-8 sm:p-12 border border-forest/10">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold-dark">Nilai Utama Brand</span>
+                        <h2 class="font-serif text-4xl font-bold text-forest mt-1">Mengapa Memilih MEALORA?</h2>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-cream p-6 rounded-2xl border border-forest/10">
+                            <p class="font-serif text-3xl font-bold text-gold mb-2">01</p>
+                            <h3 class="font-serif text-2xl font-bold text-forest mb-2">Kesegaran Terjaga</h3>
+                            <p class="text-sm text-forest/75">Bahan dipilih setiap pagi dan diolah tepat sebelum waktu pengiriman untuk menjaga nutrisi dan tekstur terbaik.</p>
+                        </div>
+                        <div class="bg-cream p-6 rounded-2xl border border-forest/10">
+                            <p class="font-serif text-3xl font-bold text-gold mb-2">02</p>
+                            <h3 class="font-serif text-2xl font-bold text-forest mb-2">Keseimbangan Gizi</h3>
+                            <p class="text-sm text-forest/75">Setiap menu dirancang dengan rasio protein, karbohidrat kompleks, lemak sehat, dan serat yang proporsional.</p>
+                        </div>
+                        <div class="bg-cream p-6 rounded-2xl border border-forest/10">
+                            <p class="font-serif text-3xl font-bold text-gold mb-2">03</p>
+                            <h3 class="font-serif text-2xl font-bold text-forest mb-2">Ekosistem Terhubung</h3>
+                            <p class="text-sm text-forest/75">Transisi mulus antara coba menu satuan (Kitchen), langganan rutin (Daily), dan kurasi personal (Smart).</p>
+                        </div>
+                        <div class="bg-cream p-6 rounded-2xl border border-forest/10">
+                            <p class="font-serif text-3xl font-bold text-gold mb-2">04</p>
+                            <h3 class="font-serif text-2xl font-bold text-forest mb-2">Harga Transparan</h3>
+                            <p class="text-sm text-forest/75">Kualitas bahan premium dengan harga yang dirancang tetap masuk akal untuk kebutuhan makan sehat sehari-hari.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- SLIDE-OVER SHOPPING CART & DEMO CHECKOUT                  -->
+    <!-- ========================================================= -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCart(false)" class="absolute inset-0 bg-forest-dark/50 backdrop-blur-xs transition-opacity"></div>
+
+        <!-- Drawer Panel -->
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-cream shadow-2xl flex flex-col justify-between border-l border-forest/15">
+            <!-- Drawer Header -->
+            <div class="p-6 border-b border-forest/10 flex items-center justify-between bg-white">
+                <div>
+                    <h2 class="font-serif text-2xl font-bold text-forest">Keranjang Pesanan</h2>
+                    <p class="text-xs text-forest/65">MEALORA Kitchen & Daily Checkout</p>
+                </div>
+                <button onclick="toggleCart(false)" class="p-2 rounded-full hover:bg-sage-light text-forest">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Drawer Body (Scrollable) -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                <!-- Cart Items List -->
+                <div id="cart-items-container" class="space-y-3">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Order Form -->
+                <div id="checkout-form-section" class="pt-4 border-t border-forest/10 space-y-4">
+                    <h3 class="font-serif text-xl font-bold text-forest">Detail Pemesanan</h3>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-forest/70 mb-1.5">Pilihan Layanan</label>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="serviceType" value="MEALORA Kitchen (Siap Santap)" checked class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border border-forest/15 text-center text-xs font-semibold text-forest peer-checked:bg-forest peer-checked:text-cream transition-all">
+                                    MEALORA Kitchen
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="serviceType" value="MEALORA Daily (Meal Prep / Langganan)" class="peer sr-only">
+                                <div class="p-2.5 rounded-xl border border-forest/15 text-center text-xs font-semibold text-forest peer-checked:bg-forest peer-checked:text-cream transition-all">
+                                    MEALORA Daily
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-forest/70 mb-1">Nama Lengkap *</label>
+                        <input type="text" id="cust-name" placeholder="Masukkan nama Anda" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-forest/15 text-sm text-forest focus:outline-none focus:border-forest">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-forest/70 mb-1">Nomor WhatsApp *</label>
+                        <input type="tel" id="cust-wa" placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-forest/15 text-sm text-forest focus:outline-none focus:border-forest">
+                    </div>
+
+                    <!-- Demo Notice -->
+                    <div class="p-3 rounded-xl bg-gold/15 border border-gold/40 text-xs text-forest/85 leading-relaxed">
+                        <strong>Mode Checkout Demo:</strong> Sistem pembayaran online belum terhubung secara langsung. Pesanan akan menghasilkan ringkasan simulasi tanpa memproses transaksi finansial.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drawer Footer -->
+            <div class="p-6 bg-white border-t border-forest/10 space-y-4">
+                <div class="flex items-center justify-between text-sm">
+                    <span class="text-forest/75">Total Pembayaran</span>
+                    <span id="cart-total-price" class="font-serif text-2xl font-bold text-forest">Rp 0</span>
+                </div>
+                <button onclick="processDemoCheckout()" class="w-full py-3.5 rounded-full bg-forest text-cream font-semibold text-sm hover:bg-forest-light transition-all shadow-md">
+                    Buat Ringkasan Pesanan (Demo)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEMO ORDER RECEIPT MODAL -->
+    <div id="receipt-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeReceiptModal()" class="absolute inset-0 bg-forest-dark/60 backdrop-blur-xs"></div>
+        <div class="relative bg-cream rounded-3xl max-w-md w-full p-7 sm:p-8 border border-gold/40 shadow-2xl fade-in">
+            <div class="w-12 h-12 rounded-full bg-forest text-gold flex items-center justify-center mx-auto mb-4 text-xl">✓</div>
+            <h3 class="font-serif text-3xl font-bold text-center text-forest">Ringkasan Pesanan Demo</h3>
+            <p class="text-xs text-center text-forest/70 mt-1">Simulasi pesanan berhasil dibuat (belum ada pembayaran yang diproses).</p>
+
+            <div id="receipt-details" class="mt-5 p-4 rounded-2xl bg-white border border-forest/10 text-xs space-y-2.5 text-forest">
+                <!-- Populated via JS -->
+            </div>
+
+            <div class="mt-6 flex flex-col gap-2.5">
+                <button onclick="closeReceiptModal()" class="w-full py-3 rounded-full bg-forest text-cream text-sm font-semibold hover:bg-forest-light transition-colors">
+                    Selesai & Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-forest text-cream px-5 py-3 rounded-full shadow-xl border border-gold/40 text-xs font-medium flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-gold"></span>
+        <span id="toast-msg">Produk ditambahkan ke keranjang</span>
+    </div>
+
+    <!-- PROFESSIONAL FOOTER -->
+    <footer class="bg-forest-dark text-cream/85 pt-16 pb-10 border-t border-cream/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-cream/10">
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-full bg-forest-light flex items-center justify-center text-gold border border-gold/40">
+                            <span class="font-serif font-bold text-base">M</span>
+                        </div>
+                        <span class="font-serif text-2xl font-bold tracking-wider text-cream">MEALORA</span>
+                    </div>
+                    <p class="font-serif italic text-lg text-gold">"Makan Sehat, Hidup Lebih Baik."</p>
+                    <p class="text-xs text-cream/70 leading-relaxed max-w-sm">
+                        Ekosistem makanan sehat modern yang menggabungkan hidangan siap santap, langganan meal prep terjadwal, dan rekomendasi menu berbasis preferensi personal.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-gold">Unit Bisnis</h4>
+                    <ul class="space-y-2 text-xs text-cream/80">
+                        <li><button onclick="switchView('services', 'kitchen')" class="hover:text-gold transition-colors">MEALORA Kitchen</button></li>
+                        <li><button onclick="switchView('services', 'daily')" class="hover:text-gold transition-colors">MEALORA Daily</button></li>
+                        <li><button onclick="switchView('smart')" class="hover:text-gold transition-colors">MEALORA Smart</button></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-gold">Navigasi & Kontak</h4>
+                    <ul class="space-y-2 text-xs text-cream/80">
+                        <li><button onclick="switchView('menu')" class="hover:text-gold transition-colors">Katalog Menu & Harga</button></li>
+                        <li><button onclick="switchView('about')" class="hover:text-gold transition-colors">Tentang Kami, Visi & Misi</button></li>
+                        <li class="pt-2 text-cream/60">Email: halo@mealora.id • Jakarta, Indonesia</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-cream/55 gap-4">
+                <p>© 2026 MEALORA Indonesia. Seluruh hak cipta dilindungi.</p>
+                <p>Eat Well, Live Better.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- APPLICATION LOGIC (JAVASCRIPT)                            -->
+    <!-- ========================================================= -->
+    <script>
+        // 1. DATA KATALOG MENU MEALORA (Harga dalam Rupiah / IDR)
+        const MENU_ITEMS = [
+            {
+                id: 'green-bowl',
+                name: 'Green Bowl',
+                category: 'bowl',
+                categoryLabel: 'Healthy Bowl',
+                price: 58000,
+                vegetarian: true,
+                calories: '420 kkal',
+                protein: '18g Protein',
+                goalTags: ['balanced', 'fiber'],
+                description: 'Perpaduan bayam organik, edamame, alpukat mentega, quinoa hangat, brokoli kukus, dan saus wijen sangrai.',
+                ingredients: ['Bayam Organik', 'Quinoa', 'Alpukat', 'Edamame', 'Brokoli', 'Biji Wijen', 'Minyak Zaitun'],
+                image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'chicken-protein-bowl',
+                name: 'Chicken Protein Bowl',
+                category: 'bowl',
+                categoryLabel: 'Healthy Bowl',
+                price: 68000,
+                vegetarian: false,
+                calories: '510 kkal',
+                protein: '38g Protein',
+                goalTags: ['protein', 'balanced'],
+                description: 'Dada ayam panggang herb tanpa kulit disajikan dengan nasi merah pulen, buncis panggang, tomat ceri, dan dressing lemon.',
+                ingredients: ['Dada Ayam Panggang', 'Nasi Merah', 'Buncis', 'Tomat Ceri', 'Bawang Putih', 'Lemon', 'Minyak Zaitun'],
+                image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'avocado-toast',
+                name: 'Avocado Toast',
+                category: 'light',
+                categoryLabel: 'Light Meal & Toast',
+                price: 48000,
+                vegetarian: true,
+                calories: '360 kkal',
+                protein: '12g Protein',
+                goalTags: ['light', 'balanced'],
+                description: 'Roti sourdough gandum utuh panggang dengan lumatan alpukat segar, taburan biji chia, lobak merah, dan perasan jeruk nipis.',
+                ingredients: ['Roti Sourdough Gandum', 'Alpukat Segar', 'Biji Chia', 'Lobak Merah', 'Microgreens', 'Garam Laut'],
+                image: 'https://images.unsplash.com/photo-1588137378633-dea1336ce1e2?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'berry-yogurt',
+                name: 'Berry Yogurt',
+                category: 'fresh',
+                categoryLabel: 'Buah & Yogurt',
+                price: 42000,
+                vegetarian: true,
+                calories: '290 kkal',
+                protein: '15g Protein',
+                goalTags: ['light', 'protein'],
+                description: 'Greek yogurt rendah lemak lembut dengan stroberi segar, blueberry, granola oat panggang madu, dan kacang almond iris.',
+                ingredients: ['Greek Yogurt (Susu)', 'Stroberi', 'Blueberry', 'Granola Oat', 'Madu Alami', 'Kacang Almond'],
+                image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'fresh-fruit-salad',
+                name: 'Fresh Fruit Salad',
+                category: 'fresh',
+                categoryLabel: 'Buah & Yogurt',
+                price: 38000,
+                vegetarian: true,
+                calories: '210 kkal',
+                protein: '4g Protein',
+                goalTags: ['light', 'fiber'],
+                description: 'Potongan buah tropis dan beri pilihan (kiwi, mangga harum manis, apel, anggur, stroberi) dengan dressing madu mint segar.',
+                ingredients: ['Kiwi', 'Mangga', 'Apel', 'Anggur', 'Stroberi', 'Daun Mint', 'Madu'],
+                image: 'https://images.unsplash.com/photo-1564093497595-593b96d80180?auto=format&fit=crop&w=800&q=80'
+            },
+            {
+                id: 'herb-salmon-quinoa',
+                name: 'Herb Salmon Quinoa Bowl',
+                category: 'bowl',
+                categoryLabel: 'Healthy Bowl',
+                price: 85000,
+                vegetarian: false,
+                calories: '540 kkal',
+                protein: '35g Protein',
+                goalTags: ['protein', 'balanced'],
+                description: 'Fillet salmon panggang kaya Omega-3 di atas quinoa tri-color, edamame, wortel panggang, dan saus citrus dill ringan.',
+                ingredients: ['Ikan Salmon', 'Quinoa', 'Edamame', 'Wortel', 'Daun Dill', 'Jeruk Citrus', 'Minyak Zaitun'],
+                image: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=800&q=80'
+            }
+        ];
+
+        // 2. STATE APLIKASI
+        let cart = JSON.parse(localStorage.getItem('mealora_cart_id')) || [];
+        let smartHistory = JSON.parse(localStorage.getItem('mealora_smart_history_id')) || [];
+        let currentCategory = 'all';
+
+        // Format Rupiah
+        function formatIDR(amount) {
+            return 'Rp ' + amount.toLocaleString('id-ID');
+        }
+
+        // 3. NAVIGASI HALAMAN (MULTI-VIEW SPA)
+        function switchView(viewName, subFilter = null) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById('view-' + viewName);
+            if (target) {
+                target.classList.remove('hidden');
+            }
+
+            // Update active nav styling
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                btn.classList.remove('text-forest', 'font-semibold', 'border-b-2', 'border-gold');
+                btn.classList.add('text-forest/75');
+            });
+            const activeNav = document.getElementById('nav-' + viewName);
+            if (activeNav) {
+                activeNav.classList.remove('text-forest/75');
+                activeNav.classList.add('text-forest', 'font-semibold', 'border-b-2', 'border-gold');
+            }
+
+            if (viewName === 'services' && subFilter) {
+                filterBusinessUnit(subFilter);
+            } else if (viewName === 'services') {
+                filterBusinessUnit('all');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // 4. FILTER UNIT BISNIS
+        function filterBusinessUnit(unit) {
+            document.querySelectorAll('.bu-tab').forEach(btn => {
+                btn.classList.remove('bg-forest', 'text-cream');
+                btn.classList.add('bg-white', 'text-forest', 'border', 'border-forest/15');
+            });
+            const activeTab = document.getElementById('bu-tab-' + unit);
+            if (activeTab) {
+                activeTab.classList.remove('bg-white', 'text-forest', 'border', 'border-forest/15');
+                activeTab.classList.add('bg-forest', 'text-cream');
+            }
+
+            document.querySelectorAll('.bu-card').forEach(card => {
+                if (unit === 'all' || card.id === 'bu-card-' + unit) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 5. RENDER KATALOG MENU
+        function setMenuCategory(cat) {
+            currentCategory = cat;
+            document.querySelectorAll('.menu-cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.classList.remove('bg-white', 'text-forest', 'border', 'border-forest/15');
+                    btn.classList.add('bg-forest', 'text-cream');
+                } else {
+                    btn.classList.remove('bg-forest', 'text-cream');
+                    btn.classList.add('bg-white', 'text-forest', 'border', 'border-forest/15');
+                }
+            });
+            renderMenuGrid();
+        }
+
+        function renderMenuGrid() {
+            const grid = document.getElementById('menu-grid');
+            const vegOnly = document.getElementById('veg-only-toggle').checked;
+
+            const filtered = MENU_ITEMS.filter(item => {
+                const matchCat = currentCategory === 'all' || item.category === currentCategory;
+                const matchVeg = !vegOnly || item.vegetarian;
+                return matchCat && matchVeg;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-forest/70">Tidak ada menu yang sesuai dengan filter saat ini.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-3xl overflow-hidden border border-forest/10 card-hover flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-56 overflow-hidden">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-3 left-3 flex gap-1.5">
+                                <span class="px-3 py-1 rounded-full bg-cream/95 text-forest text-[11px] font-bold shadow-xs">${item.categoryLabel}</span>
+                                ${item.vegetarian ? '<span class="px-2.5 py-1 rounded-full bg-forest text-cream text-[11px] font-semibold">Vegetarian</span>' : ''}
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex items-start justify-between gap-2">
+                                <h3 class="font-serif text-2xl font-bold text-forest">${item.name}</h3>
+                                <span class="font-bold text-base text-gold-dark whitespace-nowrap">${formatIDR(item.price)}</span>
+                            </div>
+                            <p class="text-xs text-forest/60 font-medium mt-1">${item.calories} • ${item.protein}</p>
+                            <p class="text-sm text-forest/80 mt-3 leading-relaxed">${item.description}</p>
+                            
+                            <div class="mt-4 pt-3 border-t border-forest/10">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-forest/60 mb-1.5">Komposisi Bahan:</p>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${item.ingredients.map(ing => `<span class="text-[11px] px-2 py-0.5 rounded-md bg-sage-light text-forest">${ing}</span>`).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6">
+                        <button onclick="addToCart('${item.id}')" class="w-full py-3 rounded-full bg-forest text-cream text-xs font-semibold hover:bg-forest-light transition-colors flex items-center justify-center gap-2">
+                            <span>+ Tambah ke Keranjang</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 6. MEALORA SMART RECOMMENDATION ENGINE
+        function appendAvoidTag(tag) {
+            const input = document.getElementById('smart-avoid');
+            const current = input.value.trim();
+            if (!current) {
+                input.value = tag;
+            } else if (!current.toLowerCase().includes(tag.toLowerCase())) {
+                input.value = current + ', ' + tag;
+            }
+        }
+
+        function generateRecommendations(e) {
+            e.preventDefault();
+            const dietType = document.querySelector('input[name="dietType"]:checked').value;
+            const goal = document.getElementById('smart-goal').value;
+            const category = document.getElementById('smart-category').value;
+            const avoidRaw = document.getElementById('smart-avoid').value.trim();
+
+            const avoidList = avoidRaw
+                ? avoidRaw.split(',').map(s => s.trim().toLowerCase()).filter(Boolean)
+                : [];
+
+            // Filter & Score Menu Items
+            const recommendations = MENU_ITEMS.filter(item => {
+                if (dietType === 'vegetarian' && !item.vegetarian) return false;
+                if (category !== 'any' && item.category !== category) return false;
+
+                // Cek pantangan bahan
+                if (avoidList.length > 0) {
+                    const textBlob = (item.name + ' ' + item.description + ' ' + item.ingredients.join(' ')).toLowerCase();
+                    const hasAvoided = avoidList.some(word => textBlob.includes(word));
+                    if (hasAvoided) return false;
+                }
+                return true;
+            }).map(item => {
+                // Susun alasan rekomendasi personal
+                let reasons = [];
+                if (dietType === 'vegetarian') reasons.push('100% sesuai preferensi Vegetarian Anda');
+                if (item.goalTags.includes(goal)) {
+                    const goalText = {
+                        balanced: 'memiliki keseimbangan makronutrisi untuk aktivitas harian',
+                        protein: 'kaya protein untuk membantu pemulihan dan rasa kenyang lebih lama',
+                        light: 'porsi ringan dan menyegarkan untuk energi tanpa rasa begah',
+                        fiber: 'kaya serat alami dari sayuran dan buah segar'
+                    };
+                    reasons.push(goalText[goal]);
+                } else {
+                    reasons.push('komposisi bahan segar bernutrisi seimbang');
+                }
+                if (avoidList.length > 0) {
+                    reasons.push(`bebas dari bahan yang Anda hindari (${avoidRaw})`);
+                }
+                return {
+                    ...item,
+                    reasonText: 'Direkomendasikan karena ' + reasons.join(', ') + '.'
+                };
+            });
+
+            // Render Hasil
+            const container = document.getElementById('smart-results-container');
+            if (recommendations.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-3xl p-8 border border-forest/15 text-center">
+                        <h3 class="font-serif text-2xl font-bold text-forest">Tidak Ditemukan Menu yang Cocok</h3>
+                        <p class="text-sm text-forest/75 mt-2">Coba kurangi filter kategori atau ubah daftar bahan yang dihindari agar sistem dapat menampilkan pilihan terbaik.</p>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="space-y-5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-serif text-2xl font-bold text-forest">Hasil Kurasi (${recommendations.length} Menu Cocok)</h3>
+                            <span class="text-xs px-3 py-1 rounded-full bg-sage-light text-forest font-semibold">MEALORA Smart Match</span>
+                        </div>
+                        ${recommendations.map(rec => `
+                            <div class="bg-white rounded-2xl p-5 border border-forest/10 shadow-xs flex flex-col sm:flex-row gap-5 items-center">
+                                <img src="${rec.image}" alt="${rec.name}" class="w-full sm:w-32 h-32 rounded-xl object-cover shrink-0">
+                                <div class="flex-1">
+                                    <div class="flex items-start justify-between gap-2">
+                                        <h4 class="font-serif text-2xl font-bold text-forest">${rec.name}</h4>
+                                        <span class="font-bold text-sm text-gold-dark">${formatIDR(rec.price)}</span>
+                                    </div>
+                                    <p class="text-xs text-forest/75 mt-1">${rec.description}</p>
+                                    <div class="mt-3 p-2.5 rounded-xl bg-sage-light/70 border border-sage/30 text-xs text-forest">
+                                        <strong>Alasan Rekomendasi:</strong> ${rec.reasonText}
+                                    </div>
+                                    <div class="mt-3 flex items-center justify-between">
+                                        <span class="text-[11px] text-forest/60">${rec.calories} • ${rec.protein}</span>
+                                        <button onclick="addToCart('${rec.id}')" class="px-4 py-1.5 rounded-full bg-forest text-cream text-xs font-semibold hover:bg-forest-light transition-colors">
+                                            + Pesan Menu Ini
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+
+            // Simpan ke Riwayat Rekomendasi
+            const historyEntry = {
+                time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }),
+                diet: dietType === 'vegetarian' ? 'Vegetarian' : 'Semua Menu',
+                avoid: avoidRaw || 'Tidak ada',
+                count: recommendations.length,
+                topPick: recommendations[0] ? recommendations[0].name : 'Tidak ada hasil'
+            };
+            smartHistory.unshift(historyEntry);
+            smartHistory = smartHistory.slice(0, 5);
+            localStorage.setItem('mealora_smart_history_id', JSON.stringify(smartHistory));
+            renderSmartHistory();
+        }
+
+        function renderSmartHistory() {
+            const list = document.getElementById('smart-history-list');
+            if (smartHistory.length === 0) {
+                list.innerHTML = `<p class="text-xs text-forest/50 italic">Belum ada riwayat pencarian rekomendasi.</p>`;
+                return;
+            }
+            list.innerHTML = smartHistory.map(h => `
+                <div class="p-3 rounded-xl bg-cream border border-forest/10 flex items-center justify-between text-xs">
+                    <div>
+                        <p class="font-semibold text-forest">${h.diet} • Pantangan: ${h.avoid}</p>
+                        <p class="text-forest/70 mt-0.5">Rekomendasi utama: <strong>${h.topPick}</strong> (${h.count} menu ditemukan)</p>
+                    </div>
+                    <span class="text-[11px] text-forest/50">${h.time}</span>
+                </div>
+            `).join('');
+        }
+
+        function clearSmartHistory() {
+            smartHistory = [];
+            localStorage.removeItem('mealora_smart_history_id');
+            renderSmartHistory();
+        }
+
+        // 7. KERANJANG BELANJA & DEMO CHECKOUT
+        function toggleCart(open) {
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                drawer.classList.remove('hidden');
+                renderCart();
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        function addToCart(itemId) {
+            const item = MENU_ITEMS.find(m => m.id === itemId);
+            if (!item) return;
+            const existing = cart.find(c => c.id === itemId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+            }
+            saveCart();
+            showToast(`${item.name} ditambahkan ke keranjang`);
+        }
+
+        function addSubscriptionToCart(pkgName, price) {
+            const id = pkgName.toLowerCase().replace(/\s+/g, '-');
+            const existing = cart.find(c => c.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id, name: pkgName, price, qty: 1 });
+            }
+            saveCart();
+            toggleCart(true);
+            showToast(`${pkgName} ditambahkan ke keranjang`);
+        }
+
+        function updateQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart();
+            renderCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem('mealora_cart_id', JSON.stringify(cart));
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalItems;
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total-price');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 bg-white rounded-2xl border border-forest/10">
+                        <p class="text-sm text-forest/70">Keranjang belanja Anda masih kosong.</p>
+                        <button onclick="toggleCart(false); switchView('menu')" class="mt-3 text-xs font-semibold text-gold-dark underline">Pilih Menu Sekarang</button>
+                    </div>
+                `;
+                totalEl.textContent = 'Rp 0';
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map((item, idx) => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                return `
+                    <div class="p-3.5 rounded-2xl bg-white border border-forest/10 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="font-semibold text-sm text-forest">${item.name}</p>
+                            <p class="text-xs text-gold-dark font-medium">${formatIDR(item.price)} / porsi</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="updateQty(${idx}, -1)" class="w-7 h-7 rounded-full bg-cream border border-forest/15 text-forest font-bold text-xs hover:bg-sage-light">-</button>
+                            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="updateQty(${idx}, 1)" class="w-7 h-7 rounded-full bg-cream border border-forest/15 text-forest font-bold text-xs hover:bg-sage-light">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = formatIDR(total);
+        }
+
+        function processDemoCheckout() {
+            if (cart.length === 0) {
+                showToast('Keranjang masih kosong. Tambahkan menu terlebih dahulu.');
+                return;
+            }
+            const name = document.getElementById('cust-name').value.trim();
+            const wa = document.getElementById('cust-wa').value.trim();
+            const service = document.querySelector('input[name="serviceType"]:checked').value;
+
+            if (!name || !wa) {
+                showToast('Mohon isi Nama Lengkap dan Nomor WhatsApp Anda.');
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const orderCode = 'MLR-' + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('receipt-details').innerHTML = `
+                <div class="flex justify-between border-b border-forest/10 pb-2">
+                    <span class="text-forest/60">Kode Simulasi:</span>
+                    <span class="font-bold">${orderCode}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-forest/60">Nama Pemesan:</span>
+                    <span class="font-semibold">${name}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-forest/60">WhatsApp:</span>
+                    <span class="font-semibold">${wa}</span>
+                </div>
+                <div class="flex justify-between border-b border-forest/10 pb-2">
+                    <span class="text-forest/60">Unit Layanan:</span>
+                    <span class="font-semibold text-right">${service}</span>
+                </div>
+                <div class="pt-1 space-y-1">
+                    <p class="font-bold text-forest/70">Rincian Item:</p>
+                    ${cart.map(i => `<div class="flex justify-between"><span>${i.name} (x${i.qty})</span><span>${formatIDR(i.price * i.qty)}</span></div>`).join('')}
+                </div>
+                <div class="flex justify-between border-t border-forest/15 pt-2 text-sm font-bold text-forest">
+                    <span>Total Estimasi:</span>
+                    <span>${formatIDR(total)}</span>
+                </div>
+                <div class="mt-2 p-2 rounded-lg bg-gold/15 text-[11px] text-forest/80">
+                    Catatan: Ini adalah checkout demo. Transaksi belum benar-benar diproses atau ditagihkan.
+                </div>
+            `;
+
+            // Reset cart setelah demo selesai
+            cart = [];
+            saveCart();
+            toggleCart(false);
+            document.getElementById('receipt-modal').classList.remove('hidden');
+        }
+
+        function closeReceiptModal() {
+            document.getElementById('receipt-modal').classList.add('hidden');
+        }
+
+        // INITIALIZE APP
+        renderMenuGrid();
+        renderSmartHistory();
+        saveCart();
+    </script>
+</body>
+</html>
